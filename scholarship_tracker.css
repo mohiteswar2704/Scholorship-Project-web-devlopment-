@@ -1,0 +1,9 @@
+/* Simple tracker styles */
+body{font-family:Arial,Helvetica,sans-serif;background:#f7fafc;color:#222;margin:0;padding:18px}
+h1{text-align:center;color:#2b6cb0}
+.card{background:#fff;border-radius:8px;padding:14px;margin:14px auto;max-width:720px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.item{border-bottom:1px dashed #eee;padding:10px 0}
+.meta{color:#666;font-size:0.9rem}
+.btn{background:#2b6cb0;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+.btn:hover{background:#1a4f91}
+footer{text-align:center;color:#666;font-size:0.85rem;margin-top:18px}

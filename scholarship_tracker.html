@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scholarship Tracker</title>
+    <link rel="stylesheet" href="scholarship_tracker.css">
+</head>
+<body>
+    <h1>Scholarship Tracker</h1>
+    
+    <div class="card">
+        <h3>Available Scholarships</h3>
+        
+        <div class="item">
+            <strong>Scholars Fund</strong>
+            <div class="meta">Deadline: 2025-11-30 • Amount: 2,000</div>
+            <p>For students with strong academic records.</p>
+            <a href="apply.html"><button class="btn">Apply</button></a>
+          </div> <div class="item">
+            <strong>Community Service Award</strong>
+            <div class="meta">Deadline: 2025-12-15 • Amount: 1,000</div>
+            <p>Recognition for volunteer work and service.</p>
+            
+            <a href="apply.html"><button class="btn">Apply</button></a>
+                        </div>
+                </div>
+                <div class="card">
+                        <h3>Your Applications</h3>
+                        <div id="applicationsList">
+                                <p class="meta">No applications yet.</p>
+                        </div>
+                </div>
+        <footer>
+                Scholarship Tracker &copy; 2025
+        </footer>
+
+        <script>
+            (function(){
+                function render() {
+                    const container = document.getElementById('applicationsList');
+                    const apps = JSON.parse(localStorage.getItem('applications') || '[]');
+                    if (!apps || apps.length === 0) {
+                        container.innerHTML = '<p class="meta">No applications yet.</p>';
+                        return;
+                    }
+                    const list = document.createElement('div');
+                    apps.slice().reverse().forEach(a => {
+                        const item = document.createElement('div');
+                        item.className = 'item';
+                        item.innerHTML = `<strong>${escapeHtml(a.name)}</strong><div class="meta">${escapeHtml(a.email)} • ${escapeHtml(a.phone)} • ${new Date(a.date).toLocaleString()}</div>`;
+                        list.appendChild(item);
+                    });
+                    container.innerHTML = '';
+                    container.appendChild(list);
+                }
+                function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+                document.addEventListener('DOMContentLoaded', render);
+            })();
+        </script>
+
+</body>
+</html>
